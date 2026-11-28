@@ -28,6 +28,16 @@ public class ErpServiceImpl implements ErpService {
     public ERP SaveStudents(ERP student) {
         return erpRepository.save(student);
     }
+
+    @Override
+    public List<ERP> GetStudentsByMarks(Double start, Double end) {
+        return erpRepository.getStudentsByMarks(start, end);
+    }
+
+    @Override
+    public List<ERP> GetClassTopper() {
+        return erpRepository.getStudentsByPercentageDesc();
+    }
     //nn
 
 

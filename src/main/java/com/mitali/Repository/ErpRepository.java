@@ -14,4 +14,14 @@ public interface ErpRepository extends CrudRepository<ERP,Integer> {
     List<ERP> getStudentsByGender(
             @Param("gender") Gender gender
     );
+
+    @Query(name = "ERP.getAllStudentsMarks")
+    List<ERP> getStudentsByMarks(
+            @Param("start") Double start,
+            @Param("end") Double end
+    );
+
+    @Query(name = "ERP.getAllStudentsTopper")
+    List<ERP> getStudentsByPercentageDesc();
+
 }

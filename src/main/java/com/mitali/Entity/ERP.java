@@ -10,6 +10,14 @@ import lombok.NoArgsConstructor;
         name ="ERP.getMaleStudents",
         query = "SELECT e FROM ERP e WHERE e.gender =:gender"
 )
+@NamedQuery(
+        name ="ERP.getAllStudentsMarks",
+        query = "SELECT e FROM ERP e WHERE e.percentage BETWEEN :start AND :end"
+)
+@NamedQuery(
+        name ="ERP.getAllStudentsTopper",
+        query = "SELECT e FROM ERP e ORDER BY e.percentage DESC"
+)
 @Data
 @AllArgsConstructor
 @NoArgsConstructor

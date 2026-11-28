@@ -34,11 +34,27 @@ public class MyRunner implements ApplicationRunner {
 //        erpService.SaveStudents(e3);
 //        erpService.SaveStudents(e4); mmmmmm
 
+        /*
+        //get all students
         List<ERP> erplist = erpService.getStudents();
         for (ERP e: erplist) {
             printStudent(e);
         }
 
+
+        //Get all students by marks
+        List<ERP> studlist = erpService.GetStudentsByMarks(80.00,89.00);
+        for (ERP e : studlist){
+            printStudent(e);
+        }
+         */
+
+        // ORDER BY Desc percentage
+
+        List<ERP> studlist = erpService.GetClassTopper();
+        for (ERP e:studlist){
+            printStudent(e);
+        }
 
 
 
