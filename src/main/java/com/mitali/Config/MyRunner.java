@@ -49,7 +49,7 @@ public class MyRunner implements ApplicationRunner {
         }
          */
 
-        // ORDER BY Desc percentage
+        // ORDER BY Desc percentage nnnn
 
         List<ERP> studlist = erpService.GetClassTopper();
         for (ERP e:studlist){
