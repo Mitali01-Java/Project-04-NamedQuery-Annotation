@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.StreamSupport;
 
 @Service
 public class ErpServiceImpl implements ErpService {
@@ -37,6 +38,11 @@ public class ErpServiceImpl implements ErpService {
     @Override
     public List<ERP> GetClassTopper() {
         return erpRepository.getStudentsByPercentageDesc();
+    }
+
+    @Override
+    public List<ERP> GetAllStudents() {
+        return StreamSupport.stream(erpRepository.findAll().spliterator(), false).toList();
     }
 //mmmm
 

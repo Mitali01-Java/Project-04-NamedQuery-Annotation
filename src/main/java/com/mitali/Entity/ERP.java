@@ -18,6 +18,10 @@ import lombok.NoArgsConstructor;
         name ="ERP.getAllStudentsTopper",
         query = "SELECT e FROM ERP e ORDER BY e.percentage DESC"
 )
+@NamedQuery(
+        name = "Student.findAll",
+        query = "SELECT e FROM ERP e"
+)
 @Data
 @AllArgsConstructor
 @NoArgsConstructor

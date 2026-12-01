@@ -15,4 +15,5 @@ public interface ErpService {
     public List<ERP> GetStudentsByMarks(@Param("start") Double start, @Param("end") Double end);
 
     public List<ERP> GetClassTopper();
+    public List<ERP> GetAllStudents();
 }

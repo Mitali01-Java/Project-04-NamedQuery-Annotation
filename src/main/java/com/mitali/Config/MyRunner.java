@@ -47,7 +47,7 @@ public class MyRunner implements ApplicationRunner {
         for (ERP e : studlist){
             printStudent(e);
         }
-         */
+
 
         // ORDER BY Desc percentage nnnn
 
@@ -55,7 +55,14 @@ public class MyRunner implements ApplicationRunner {
         for (ERP e:studlist){
             printStudent(e);
         }
+        */
 
+        // fetch all erp data
+
+        List<ERP> erpdata = erpService.GetAllStudents();
+        for (ERP e:erpdata){
+            printStudent(e);
+        }
 
 
 
