@@ -1,5 +1,6 @@
 package com.mitali.Config;
 
+import com.mitali.Dto.ERPDto;
 import com.mitali.Entity.ERP;
 import com.mitali.Entity.Gender;
 import com.mitali.Service.ErpServiceImpl;
@@ -55,7 +56,7 @@ public class MyRunner implements ApplicationRunner {
         for (ERP e:studlist){
             printStudent(e);
         }
-        */
+
 
         // fetch all erp data
 
@@ -64,8 +65,17 @@ public class MyRunner implements ApplicationRunner {
             printStudent(e);
         }
 
+        //Update percentage
         int res = erpService.UpdateStudentPerById(1,99.0);
         System.out.println(res);
+
+
+         */
+
+        //print details using dto
+        List<ERPDto> PrintstudentInfo = erpService.StudentDataprint();
+
+        System.out.println(PrintstudentInfo);
 
 
     }

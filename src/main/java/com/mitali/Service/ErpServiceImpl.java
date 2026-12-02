@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
 @Service
@@ -53,7 +54,13 @@ public class ErpServiceImpl implements ErpService {
 
     @Override
     public List<ERPDto> StudentDataprint() {
-        return StreamSupport.stream(erpRepository.findAll().spliterator(), false).toList();
+        return  erpRepository.printpdfstudent()
+                .stream()
+                .map(obj -> new ERPDto(
+                        (String) obj[0],
+                        ((Number) obj[1]).doubleValue()
+                ))
+                .collect(Collectors.toList());
     }
 
 

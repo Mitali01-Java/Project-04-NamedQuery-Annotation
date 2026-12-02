@@ -37,7 +37,7 @@ public interface ErpRepository extends CrudRepository<ERP,Integer> {
     );
 
     @Query(name ="ERP.printPdf")
-    List<ERPDto> printpdfstudent();
+    List<Object[]> printpdfstudent();
 
 
 }
