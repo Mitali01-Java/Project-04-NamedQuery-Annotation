@@ -64,6 +64,8 @@ public class MyRunner implements ApplicationRunner {
             printStudent(e);
         }
 
+        int res = erpService.UpdateStudentPerById(1,99.0);
+        System.out.println(res);
 
 
     }

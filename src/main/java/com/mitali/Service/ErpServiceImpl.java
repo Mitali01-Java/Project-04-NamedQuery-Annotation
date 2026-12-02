@@ -1,5 +1,6 @@
 package com.mitali.Service;
 
+import com.mitali.Dto.ERPDto;
 import com.mitali.Entity.ERP;
 import com.mitali.Entity.Gender;
 import com.mitali.Repository.ErpRepository;
@@ -44,6 +45,18 @@ public class ErpServiceImpl implements ErpService {
     public List<ERP> GetAllStudents() {
         return StreamSupport.stream(erpRepository.findAll().spliterator(), false).toList();
     }
+
+    @Override
+    public int UpdateStudentPerById(Integer sid, Double per) {
+        return erpRepository.UpdatePercent(sid,per);
+    }
+
+    @Override
+    public List<ERPDto> StudentDataprint() {
+        return StreamSupport.stream(erpRepository.findAll().spliterator(), false).toList();
+    }
+
+
 //mmmm
 
 

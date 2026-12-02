@@ -1,6 +1,7 @@
 package com.mitali.Entity;
 
 import jakarta.persistence.*;
+import jakarta.persistence.criteria.Subquery;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -19,8 +20,17 @@ import lombok.NoArgsConstructor;
         query = "SELECT e FROM ERP e ORDER BY e.percentage DESC"
 )
 @NamedQuery(
-        name = "Student.findAll",
+        name = "ERP.findAll",
         query = "SELECT e FROM ERP e"
+)
+@NamedQuery(
+        name = "ERP.UpdateStudentPer",
+        query="UPDATE ERP e SET e.percentage =: percentage where e.sid =: sid "
+
+)
+@NamedQuery(
+        name = "ERP.printPdf",
+        query="SELECT e.name,e.percentage FROM ERP e"
 )
 @Data
 @AllArgsConstructor
